@@ -1,0 +1,9 @@
+{
+  "id": "req-20261223-003",
+  "status": "processing",
+  "request_sha": "14bb546f6d4dc74e",
+  "dp_used": false,
+  "dispatch_id": "eb037995-e6eb-40be-b5ab-7a19e3b864f3",
+  "fetched_at": "2026-12-23T19:23:40+08:00",
+  "note": "已受理,两单并行处理中,完成后覆盖为最终回执"
+}
