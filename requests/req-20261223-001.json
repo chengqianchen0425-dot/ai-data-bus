@@ -1,0 +1,16 @@
+{
+  "id": "req-20261223-001",
+  "type": "deep_research",
+  "target": "muse",
+  "from": "dsh",
+  "params": {
+    "topic": "回补 marc-ko/mom-index 宝妈指数在 2026-08-06 至 2026-12-08 之间缺失日期的历史每日快照（四个板块指数）",
+    "questions": [
+      "数据源：GitHub 仓库 marc-ko/mom-index（data/dashboard_data.json、data/history.json；页面 https://marc-ko.github.io/mom-index/ ）。本地已有的 history.json 只含 109 个日期，缺下列日期。请穷尽可公开访问的存档源：GitHub API 查看 data/history.json 和 data/dashboard_data.json 的每个历史 commit 版本、releases/tags、forks；Wayback Machine CDX API 对 marc-ko.github.io/mom-index/ 及 raw.githubusercontent.com/marc-ko/mom-index/master/data/*.json 的存档快照；其它可验证的公开镜像/存档。",
+      "要找的缺失日期（20 个）：2026-08-06、2026-08-07、2026-08-08、2026-09-09、2026-09-10、2026-09-11、2026-09-17、2026-09-23、2026-09-24、2026-10-04、2026-10-05、2026-10-06、2026-10-08、2026-10-09、2026-10-11、2026-10-12、2026-10-13、2026-10-15、2026-10-16、2026-10-26。",
+      "对每个找回的日期返回：date；nasdaq / gold / cpo / semiconductor 四个板块各自的 index、mom_buy_index、mom_sell_index、details.valid_posts（没有就 null）；来源 URL；快照/存档时间；并说明该读数来自快照的 latest.date 还是 history.json 的历史行。",
+      "找不到的日期放入 unresolved_queue，写明检查过哪些源及原因（无存档/404/超时）。禁止推测或补值，缺字段保留 null。"
+    ]
+  },
+  "created_at": "2026-12-23T17:05:00+08:00"
+}
