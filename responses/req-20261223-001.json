@@ -1,0 +1,909 @@
+{
+  "id": "req-20261223-001",
+  "status": "ok",
+  "request_sha": "82bb82e8245c0aed",
+  "dp_used": false,
+  "fetched_at": "2026-12-23T17:35:11+08:00",
+  "data": {
+    "report": "# req-20261223-001 回补结果:marc-ko/mom-index 缺失20个日期\n\n## 结论\n20 个缺失日期**全部未找回(0/20)**,且证据指向这些日期的读数**从未被公开发布过**,不是存档丢失:当前 history.json 共119条记录/109个唯一日期(2026-06-01至2026-12-08),目标日期全部不在内;全仓所有历史版本里也从未出现过。\n\n## 检查过的源(逐项实查,2026-12-23)\n1. **GitHub commit 历史**:clone marc-ko/mom-index,全部分支(master+gh-pages)共125个 commit,逐个解析 data/history.json、data/dashboard_data.json、frontend/data/history.json、frontend/data/dashboard_data.json 的每个版本,含 history.records、dashboard.latest、dashboard.sector_history 三种读数位置。目标20个日期命中0次。\n2. **GitHub Issues 每日报告**:共83期(#1 2026-07-16 至 #83 2026-12-08,github-actions 自动发)。目标日期无一期 Daily Report;issue 日期与 history 日期同步跳过这些日子(如 2026-08-05 下一期直接 2026-08-10;2026-10-07 下一期直接 2026-10-22)。\n3. **forks/releases/tags**:forks 0个;releases 无;tags 无。\n4. **Wayback Machine CDX**:marc-ko.github.io/mom-index/ 及其 /*、data/history.json、data/dashboard_data.json,raw.githubusercontent.com 的 history/dashboard 共6个URL,全部返回 [] ,零存档快照。\n5. **Common Crawl**(CC-MAIN-2026-51/47/43):站点首页索引404(无抓取);data/history.json 索引查询504/连接中断,未取得快照。此项只能记超时未证实,不作\"无存档\"断言。\n6. **GitHub API 未认证配额**已耗尽(rate limit),故 commit 历史改走 git clone 全量扫描,覆盖面等同且更完整;Issues 走已授权的 GitHub 连接器读取。\n\n## 缺口形态(相邻已发布日期)\n- 2026-08-06/07/08:前 2026-08-05,后 2026-08-10\n- 2026-09-09/10/11:前 2026-09-08,后 2026-09-12\n- 2026-09-17:前 2026-09-14,后 2026-09-18\n- 2026-09-23/24:前 2026-09-22,后 2026-09-25\n- 2026-10-04/05/06:前 2026-10-03,后 2026-10-07\n- 2026-10-08/09/11/12/13/15/16:前 2026-10-07,后 2026-10-22(长达两周停更期内的日期)\n- 2026-10-26:前 2026-10-24,后 2026-10-28\n\n## 判断与下一步\n数据 pipeline 在作者本地运行(scripts/run_daily.ps1),GitHub Actions 只负责发 issue;缺失日即本地未运行/未推送,读数不存在于任何公开存档,公开渠道无法回补。唯一恢复途径:联系作者 marc-ko 索要本地缓存或未推送的 history.json。在此之前这20天应按缺失(null)处理,不要插值冒充实测。注:同名上游 mihang123/mom-index 及其他 fork 是各自独立运行的抓取,数值口径与 marc-ko 系列不同源,未纳入回补,以免污染序列。\n",
+    "recovered": [],
+    "audit": {
+      "expected": 20,
+      "discovered": 0,
+      "complete": 0,
+      "partial": 0,
+      "missing": 20
+    },
+    "unresolved_queue": [
+      {
+        "date": "2026-08-06",
+        "sectors": {
+          "nasdaq": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "gold": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "cpo": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "semiconductor": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          }
+        },
+        "source_url": null,
+        "snapshot_time": null,
+        "reading_origin": null,
+        "neighbor_dates_in_current_history": {
+          "prev": "2026-08-05",
+          "next": "2026-08-10"
+        },
+        "checked_sources": [
+          "GitHub marc-ko/mom-index 全部分支(master+gh-pages)125 个 commit 的 data/history.json、data/dashboard_data.json、frontend/data/history.json、frontend/data/dashboard_data.json 每个历史版本(history.records / dashboard.latest / dashboard.sector_history):无该日期记录",
+          "GitHub Issues 每日报告共83期(#1-#83,2026-07-16至2026-12-08):无该日期的 Daily Report issue",
+          "GitHub forks:0(No one has forked this repository yet);releases:无;tags:无",
+          "Wayback Machine CDX:marc-ko.github.io/mom-index/、marc-ko.github.io/mom-index/*、marc-ko.github.io/mom-index/data/history.json、marc-ko.github.io/mom-index/data/dashboard_data.json、raw.githubusercontent.com/marc-ko/mom-index/master/data/history.json、raw.githubusercontent.com/marc-ko/mom-index/master/data/dashboard_data.json 均返回 [] 无存档快照",
+          "Common Crawl(CC-MAIN-2026-51/47/43):marc-ko.github.io/mom-index/ 索引404无抓取;data/history.json 索引查询504/连接中断,未取得可用快照(此项为超时未证实,不作无存档断言)"
+        ],
+        "reason": "source_missing:该日期从未出现在任何已发布 commit 的 history/dashboard 中,也无对应 Daily Report issue,判断为当日本地 pipeline 未运行或未推送,读数未曾公开存档;禁止推测补值,四板块字段保留 null。唯一可能恢复途径是作者 marc-ko 本地 scrape 缓存/未推送的本地 history.json。"
+      },
+      {
+        "date": "2026-08-07",
+        "sectors": {
+          "nasdaq": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "gold": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "cpo": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "semiconductor": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          }
+        },
+        "source_url": null,
+        "snapshot_time": null,
+        "reading_origin": null,
+        "neighbor_dates_in_current_history": {
+          "prev": "2026-08-05",
+          "next": "2026-08-10"
+        },
+        "checked_sources": [
+          "GitHub marc-ko/mom-index 全部分支(master+gh-pages)125 个 commit 的 data/history.json、data/dashboard_data.json、frontend/data/history.json、frontend/data/dashboard_data.json 每个历史版本(history.records / dashboard.latest / dashboard.sector_history):无该日期记录",
+          "GitHub Issues 每日报告共83期(#1-#83,2026-07-16至2026-12-08):无该日期的 Daily Report issue",
+          "GitHub forks:0(No one has forked this repository yet);releases:无;tags:无",
+          "Wayback Machine CDX:marc-ko.github.io/mom-index/、marc-ko.github.io/mom-index/*、marc-ko.github.io/mom-index/data/history.json、marc-ko.github.io/mom-index/data/dashboard_data.json、raw.githubusercontent.com/marc-ko/mom-index/master/data/history.json、raw.githubusercontent.com/marc-ko/mom-index/master/data/dashboard_data.json 均返回 [] 无存档快照",
+          "Common Crawl(CC-MAIN-2026-51/47/43):marc-ko.github.io/mom-index/ 索引404无抓取;data/history.json 索引查询504/连接中断,未取得可用快照(此项为超时未证实,不作无存档断言)"
+        ],
+        "reason": "source_missing:该日期从未出现在任何已发布 commit 的 history/dashboard 中,也无对应 Daily Report issue,判断为当日本地 pipeline 未运行或未推送,读数未曾公开存档;禁止推测补值,四板块字段保留 null。唯一可能恢复途径是作者 marc-ko 本地 scrape 缓存/未推送的本地 history.json。"
+      },
+      {
+        "date": "2026-08-08",
+        "sectors": {
+          "nasdaq": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "gold": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "cpo": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "semiconductor": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          }
+        },
+        "source_url": null,
+        "snapshot_time": null,
+        "reading_origin": null,
+        "neighbor_dates_in_current_history": {
+          "prev": "2026-08-05",
+          "next": "2026-08-10"
+        },
+        "checked_sources": [
+          "GitHub marc-ko/mom-index 全部分支(master+gh-pages)125 个 commit 的 data/history.json、data/dashboard_data.json、frontend/data/history.json、frontend/data/dashboard_data.json 每个历史版本(history.records / dashboard.latest / dashboard.sector_history):无该日期记录",
+          "GitHub Issues 每日报告共83期(#1-#83,2026-07-16至2026-12-08):无该日期的 Daily Report issue",
+          "GitHub forks:0(No one has forked this repository yet);releases:无;tags:无",
+          "Wayback Machine CDX:marc-ko.github.io/mom-index/、marc-ko.github.io/mom-index/*、marc-ko.github.io/mom-index/data/history.json、marc-ko.github.io/mom-index/data/dashboard_data.json、raw.githubusercontent.com/marc-ko/mom-index/master/data/history.json、raw.githubusercontent.com/marc-ko/mom-index/master/data/dashboard_data.json 均返回 [] 无存档快照",
+          "Common Crawl(CC-MAIN-2026-51/47/43):marc-ko.github.io/mom-index/ 索引404无抓取;data/history.json 索引查询504/连接中断,未取得可用快照(此项为超时未证实,不作无存档断言)"
+        ],
+        "reason": "source_missing:该日期从未出现在任何已发布 commit 的 history/dashboard 中,也无对应 Daily Report issue,判断为当日本地 pipeline 未运行或未推送,读数未曾公开存档;禁止推测补值,四板块字段保留 null。唯一可能恢复途径是作者 marc-ko 本地 scrape 缓存/未推送的本地 history.json。"
+      },
+      {
+        "date": "2026-09-09",
+        "sectors": {
+          "nasdaq": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "gold": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "cpo": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "semiconductor": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          }
+        },
+        "source_url": null,
+        "snapshot_time": null,
+        "reading_origin": null,
+        "neighbor_dates_in_current_history": {
+          "prev": "2026-09-08",
+          "next": "2026-09-12"
+        },
+        "checked_sources": [
+          "GitHub marc-ko/mom-index 全部分支(master+gh-pages)125 个 commit 的 data/history.json、data/dashboard_data.json、frontend/data/history.json、frontend/data/dashboard_data.json 每个历史版本(history.records / dashboard.latest / dashboard.sector_history):无该日期记录",
+          "GitHub Issues 每日报告共83期(#1-#83,2026-07-16至2026-12-08):无该日期的 Daily Report issue",
+          "GitHub forks:0(No one has forked this repository yet);releases:无;tags:无",
+          "Wayback Machine CDX:marc-ko.github.io/mom-index/、marc-ko.github.io/mom-index/*、marc-ko.github.io/mom-index/data/history.json、marc-ko.github.io/mom-index/data/dashboard_data.json、raw.githubusercontent.com/marc-ko/mom-index/master/data/history.json、raw.githubusercontent.com/marc-ko/mom-index/master/data/dashboard_data.json 均返回 [] 无存档快照",
+          "Common Crawl(CC-MAIN-2026-51/47/43):marc-ko.github.io/mom-index/ 索引404无抓取;data/history.json 索引查询504/连接中断,未取得可用快照(此项为超时未证实,不作无存档断言)"
+        ],
+        "reason": "source_missing:该日期从未出现在任何已发布 commit 的 history/dashboard 中,也无对应 Daily Report issue,判断为当日本地 pipeline 未运行或未推送,读数未曾公开存档;禁止推测补值,四板块字段保留 null。唯一可能恢复途径是作者 marc-ko 本地 scrape 缓存/未推送的本地 history.json。"
+      },
+      {
+        "date": "2026-09-10",
+        "sectors": {
+          "nasdaq": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "gold": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "cpo": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "semiconductor": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          }
+        },
+        "source_url": null,
+        "snapshot_time": null,
+        "reading_origin": null,
+        "neighbor_dates_in_current_history": {
+          "prev": "2026-09-08",
+          "next": "2026-09-12"
+        },
+        "checked_sources": [
+          "GitHub marc-ko/mom-index 全部分支(master+gh-pages)125 个 commit 的 data/history.json、data/dashboard_data.json、frontend/data/history.json、frontend/data/dashboard_data.json 每个历史版本(history.records / dashboard.latest / dashboard.sector_history):无该日期记录",
+          "GitHub Issues 每日报告共83期(#1-#83,2026-07-16至2026-12-08):无该日期的 Daily Report issue",
+          "GitHub forks:0(No one has forked this repository yet);releases:无;tags:无",
+          "Wayback Machine CDX:marc-ko.github.io/mom-index/、marc-ko.github.io/mom-index/*、marc-ko.github.io/mom-index/data/history.json、marc-ko.github.io/mom-index/data/dashboard_data.json、raw.githubusercontent.com/marc-ko/mom-index/master/data/history.json、raw.githubusercontent.com/marc-ko/mom-index/master/data/dashboard_data.json 均返回 [] 无存档快照",
+          "Common Crawl(CC-MAIN-2026-51/47/43):marc-ko.github.io/mom-index/ 索引404无抓取;data/history.json 索引查询504/连接中断,未取得可用快照(此项为超时未证实,不作无存档断言)"
+        ],
+        "reason": "source_missing:该日期从未出现在任何已发布 commit 的 history/dashboard 中,也无对应 Daily Report issue,判断为当日本地 pipeline 未运行或未推送,读数未曾公开存档;禁止推测补值,四板块字段保留 null。唯一可能恢复途径是作者 marc-ko 本地 scrape 缓存/未推送的本地 history.json。"
+      },
+      {
+        "date": "2026-09-11",
+        "sectors": {
+          "nasdaq": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "gold": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "cpo": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "semiconductor": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          }
+        },
+        "source_url": null,
+        "snapshot_time": null,
+        "reading_origin": null,
+        "neighbor_dates_in_current_history": {
+          "prev": "2026-09-08",
+          "next": "2026-09-12"
+        },
+        "checked_sources": [
+          "GitHub marc-ko/mom-index 全部分支(master+gh-pages)125 个 commit 的 data/history.json、data/dashboard_data.json、frontend/data/history.json、frontend/data/dashboard_data.json 每个历史版本(history.records / dashboard.latest / dashboard.sector_history):无该日期记录",
+          "GitHub Issues 每日报告共83期(#1-#83,2026-07-16至2026-12-08):无该日期的 Daily Report issue",
+          "GitHub forks:0(No one has forked this repository yet);releases:无;tags:无",
+          "Wayback Machine CDX:marc-ko.github.io/mom-index/、marc-ko.github.io/mom-index/*、marc-ko.github.io/mom-index/data/history.json、marc-ko.github.io/mom-index/data/dashboard_data.json、raw.githubusercontent.com/marc-ko/mom-index/master/data/history.json、raw.githubusercontent.com/marc-ko/mom-index/master/data/dashboard_data.json 均返回 [] 无存档快照",
+          "Common Crawl(CC-MAIN-2026-51/47/43):marc-ko.github.io/mom-index/ 索引404无抓取;data/history.json 索引查询504/连接中断,未取得可用快照(此项为超时未证实,不作无存档断言)"
+        ],
+        "reason": "source_missing:该日期从未出现在任何已发布 commit 的 history/dashboard 中,也无对应 Daily Report issue,判断为当日本地 pipeline 未运行或未推送,读数未曾公开存档;禁止推测补值,四板块字段保留 null。唯一可能恢复途径是作者 marc-ko 本地 scrape 缓存/未推送的本地 history.json。"
+      },
+      {
+        "date": "2026-09-17",
+        "sectors": {
+          "nasdaq": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "gold": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "cpo": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "semiconductor": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          }
+        },
+        "source_url": null,
+        "snapshot_time": null,
+        "reading_origin": null,
+        "neighbor_dates_in_current_history": {
+          "prev": "2026-09-14",
+          "next": "2026-09-18"
+        },
+        "checked_sources": [
+          "GitHub marc-ko/mom-index 全部分支(master+gh-pages)125 个 commit 的 data/history.json、data/dashboard_data.json、frontend/data/history.json、frontend/data/dashboard_data.json 每个历史版本(history.records / dashboard.latest / dashboard.sector_history):无该日期记录",
+          "GitHub Issues 每日报告共83期(#1-#83,2026-07-16至2026-12-08):无该日期的 Daily Report issue",
+          "GitHub forks:0(No one has forked this repository yet);releases:无;tags:无",
+          "Wayback Machine CDX:marc-ko.github.io/mom-index/、marc-ko.github.io/mom-index/*、marc-ko.github.io/mom-index/data/history.json、marc-ko.github.io/mom-index/data/dashboard_data.json、raw.githubusercontent.com/marc-ko/mom-index/master/data/history.json、raw.githubusercontent.com/marc-ko/mom-index/master/data/dashboard_data.json 均返回 [] 无存档快照",
+          "Common Crawl(CC-MAIN-2026-51/47/43):marc-ko.github.io/mom-index/ 索引404无抓取;data/history.json 索引查询504/连接中断,未取得可用快照(此项为超时未证实,不作无存档断言)"
+        ],
+        "reason": "source_missing:该日期从未出现在任何已发布 commit 的 history/dashboard 中,也无对应 Daily Report issue,判断为当日本地 pipeline 未运行或未推送,读数未曾公开存档;禁止推测补值,四板块字段保留 null。唯一可能恢复途径是作者 marc-ko 本地 scrape 缓存/未推送的本地 history.json。"
+      },
+      {
+        "date": "2026-09-23",
+        "sectors": {
+          "nasdaq": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "gold": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "cpo": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "semiconductor": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          }
+        },
+        "source_url": null,
+        "snapshot_time": null,
+        "reading_origin": null,
+        "neighbor_dates_in_current_history": {
+          "prev": "2026-09-22",
+          "next": "2026-09-25"
+        },
+        "checked_sources": [
+          "GitHub marc-ko/mom-index 全部分支(master+gh-pages)125 个 commit 的 data/history.json、data/dashboard_data.json、frontend/data/history.json、frontend/data/dashboard_data.json 每个历史版本(history.records / dashboard.latest / dashboard.sector_history):无该日期记录",
+          "GitHub Issues 每日报告共83期(#1-#83,2026-07-16至2026-12-08):无该日期的 Daily Report issue",
+          "GitHub forks:0(No one has forked this repository yet);releases:无;tags:无",
+          "Wayback Machine CDX:marc-ko.github.io/mom-index/、marc-ko.github.io/mom-index/*、marc-ko.github.io/mom-index/data/history.json、marc-ko.github.io/mom-index/data/dashboard_data.json、raw.githubusercontent.com/marc-ko/mom-index/master/data/history.json、raw.githubusercontent.com/marc-ko/mom-index/master/data/dashboard_data.json 均返回 [] 无存档快照",
+          "Common Crawl(CC-MAIN-2026-51/47/43):marc-ko.github.io/mom-index/ 索引404无抓取;data/history.json 索引查询504/连接中断,未取得可用快照(此项为超时未证实,不作无存档断言)"
+        ],
+        "reason": "source_missing:该日期从未出现在任何已发布 commit 的 history/dashboard 中,也无对应 Daily Report issue,判断为当日本地 pipeline 未运行或未推送,读数未曾公开存档;禁止推测补值,四板块字段保留 null。唯一可能恢复途径是作者 marc-ko 本地 scrape 缓存/未推送的本地 history.json。"
+      },
+      {
+        "date": "2026-09-24",
+        "sectors": {
+          "nasdaq": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "gold": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "cpo": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "semiconductor": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          }
+        },
+        "source_url": null,
+        "snapshot_time": null,
+        "reading_origin": null,
+        "neighbor_dates_in_current_history": {
+          "prev": "2026-09-22",
+          "next": "2026-09-25"
+        },
+        "checked_sources": [
+          "GitHub marc-ko/mom-index 全部分支(master+gh-pages)125 个 commit 的 data/history.json、data/dashboard_data.json、frontend/data/history.json、frontend/data/dashboard_data.json 每个历史版本(history.records / dashboard.latest / dashboard.sector_history):无该日期记录",
+          "GitHub Issues 每日报告共83期(#1-#83,2026-07-16至2026-12-08):无该日期的 Daily Report issue",
+          "GitHub forks:0(No one has forked this repository yet);releases:无;tags:无",
+          "Wayback Machine CDX:marc-ko.github.io/mom-index/、marc-ko.github.io/mom-index/*、marc-ko.github.io/mom-index/data/history.json、marc-ko.github.io/mom-index/data/dashboard_data.json、raw.githubusercontent.com/marc-ko/mom-index/master/data/history.json、raw.githubusercontent.com/marc-ko/mom-index/master/data/dashboard_data.json 均返回 [] 无存档快照",
+          "Common Crawl(CC-MAIN-2026-51/47/43):marc-ko.github.io/mom-index/ 索引404无抓取;data/history.json 索引查询504/连接中断,未取得可用快照(此项为超时未证实,不作无存档断言)"
+        ],
+        "reason": "source_missing:该日期从未出现在任何已发布 commit 的 history/dashboard 中,也无对应 Daily Report issue,判断为当日本地 pipeline 未运行或未推送,读数未曾公开存档;禁止推测补值,四板块字段保留 null。唯一可能恢复途径是作者 marc-ko 本地 scrape 缓存/未推送的本地 history.json。"
+      },
+      {
+        "date": "2026-10-04",
+        "sectors": {
+          "nasdaq": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "gold": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "cpo": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "semiconductor": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          }
+        },
+        "source_url": null,
+        "snapshot_time": null,
+        "reading_origin": null,
+        "neighbor_dates_in_current_history": {
+          "prev": "2026-10-03",
+          "next": "2026-10-07"
+        },
+        "checked_sources": [
+          "GitHub marc-ko/mom-index 全部分支(master+gh-pages)125 个 commit 的 data/history.json、data/dashboard_data.json、frontend/data/history.json、frontend/data/dashboard_data.json 每个历史版本(history.records / dashboard.latest / dashboard.sector_history):无该日期记录",
+          "GitHub Issues 每日报告共83期(#1-#83,2026-07-16至2026-12-08):无该日期的 Daily Report issue",
+          "GitHub forks:0(No one has forked this repository yet);releases:无;tags:无",
+          "Wayback Machine CDX:marc-ko.github.io/mom-index/、marc-ko.github.io/mom-index/*、marc-ko.github.io/mom-index/data/history.json、marc-ko.github.io/mom-index/data/dashboard_data.json、raw.githubusercontent.com/marc-ko/mom-index/master/data/history.json、raw.githubusercontent.com/marc-ko/mom-index/master/data/dashboard_data.json 均返回 [] 无存档快照",
+          "Common Crawl(CC-MAIN-2026-51/47/43):marc-ko.github.io/mom-index/ 索引404无抓取;data/history.json 索引查询504/连接中断,未取得可用快照(此项为超时未证实,不作无存档断言)"
+        ],
+        "reason": "source_missing:该日期从未出现在任何已发布 commit 的 history/dashboard 中,也无对应 Daily Report issue,判断为当日本地 pipeline 未运行或未推送,读数未曾公开存档;禁止推测补值,四板块字段保留 null。唯一可能恢复途径是作者 marc-ko 本地 scrape 缓存/未推送的本地 history.json。"
+      },
+      {
+        "date": "2026-10-05",
+        "sectors": {
+          "nasdaq": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "gold": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "cpo": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "semiconductor": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          }
+        },
+        "source_url": null,
+        "snapshot_time": null,
+        "reading_origin": null,
+        "neighbor_dates_in_current_history": {
+          "prev": "2026-10-03",
+          "next": "2026-10-07"
+        },
+        "checked_sources": [
+          "GitHub marc-ko/mom-index 全部分支(master+gh-pages)125 个 commit 的 data/history.json、data/dashboard_data.json、frontend/data/history.json、frontend/data/dashboard_data.json 每个历史版本(history.records / dashboard.latest / dashboard.sector_history):无该日期记录",
+          "GitHub Issues 每日报告共83期(#1-#83,2026-07-16至2026-12-08):无该日期的 Daily Report issue",
+          "GitHub forks:0(No one has forked this repository yet);releases:无;tags:无",
+          "Wayback Machine CDX:marc-ko.github.io/mom-index/、marc-ko.github.io/mom-index/*、marc-ko.github.io/mom-index/data/history.json、marc-ko.github.io/mom-index/data/dashboard_data.json、raw.githubusercontent.com/marc-ko/mom-index/master/data/history.json、raw.githubusercontent.com/marc-ko/mom-index/master/data/dashboard_data.json 均返回 [] 无存档快照",
+          "Common Crawl(CC-MAIN-2026-51/47/43):marc-ko.github.io/mom-index/ 索引404无抓取;data/history.json 索引查询504/连接中断,未取得可用快照(此项为超时未证实,不作无存档断言)"
+        ],
+        "reason": "source_missing:该日期从未出现在任何已发布 commit 的 history/dashboard 中,也无对应 Daily Report issue,判断为当日本地 pipeline 未运行或未推送,读数未曾公开存档;禁止推测补值,四板块字段保留 null。唯一可能恢复途径是作者 marc-ko 本地 scrape 缓存/未推送的本地 history.json。"
+      },
+      {
+        "date": "2026-10-06",
+        "sectors": {
+          "nasdaq": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "gold": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "cpo": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "semiconductor": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          }
+        },
+        "source_url": null,
+        "snapshot_time": null,
+        "reading_origin": null,
+        "neighbor_dates_in_current_history": {
+          "prev": "2026-10-03",
+          "next": "2026-10-07"
+        },
+        "checked_sources": [
+          "GitHub marc-ko/mom-index 全部分支(master+gh-pages)125 个 commit 的 data/history.json、data/dashboard_data.json、frontend/data/history.json、frontend/data/dashboard_data.json 每个历史版本(history.records / dashboard.latest / dashboard.sector_history):无该日期记录",
+          "GitHub Issues 每日报告共83期(#1-#83,2026-07-16至2026-12-08):无该日期的 Daily Report issue",
+          "GitHub forks:0(No one has forked this repository yet);releases:无;tags:无",
+          "Wayback Machine CDX:marc-ko.github.io/mom-index/、marc-ko.github.io/mom-index/*、marc-ko.github.io/mom-index/data/history.json、marc-ko.github.io/mom-index/data/dashboard_data.json、raw.githubusercontent.com/marc-ko/mom-index/master/data/history.json、raw.githubusercontent.com/marc-ko/mom-index/master/data/dashboard_data.json 均返回 [] 无存档快照",
+          "Common Crawl(CC-MAIN-2026-51/47/43):marc-ko.github.io/mom-index/ 索引404无抓取;data/history.json 索引查询504/连接中断,未取得可用快照(此项为超时未证实,不作无存档断言)"
+        ],
+        "reason": "source_missing:该日期从未出现在任何已发布 commit 的 history/dashboard 中,也无对应 Daily Report issue,判断为当日本地 pipeline 未运行或未推送,读数未曾公开存档;禁止推测补值,四板块字段保留 null。唯一可能恢复途径是作者 marc-ko 本地 scrape 缓存/未推送的本地 history.json。"
+      },
+      {
+        "date": "2026-10-08",
+        "sectors": {
+          "nasdaq": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "gold": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "cpo": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "semiconductor": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          }
+        },
+        "source_url": null,
+        "snapshot_time": null,
+        "reading_origin": null,
+        "neighbor_dates_in_current_history": {
+          "prev": "2026-10-07",
+          "next": "2026-10-22"
+        },
+        "checked_sources": [
+          "GitHub marc-ko/mom-index 全部分支(master+gh-pages)125 个 commit 的 data/history.json、data/dashboard_data.json、frontend/data/history.json、frontend/data/dashboard_data.json 每个历史版本(history.records / dashboard.latest / dashboard.sector_history):无该日期记录",
+          "GitHub Issues 每日报告共83期(#1-#83,2026-07-16至2026-12-08):无该日期的 Daily Report issue",
+          "GitHub forks:0(No one has forked this repository yet);releases:无;tags:无",
+          "Wayback Machine CDX:marc-ko.github.io/mom-index/、marc-ko.github.io/mom-index/*、marc-ko.github.io/mom-index/data/history.json、marc-ko.github.io/mom-index/data/dashboard_data.json、raw.githubusercontent.com/marc-ko/mom-index/master/data/history.json、raw.githubusercontent.com/marc-ko/mom-index/master/data/dashboard_data.json 均返回 [] 无存档快照",
+          "Common Crawl(CC-MAIN-2026-51/47/43):marc-ko.github.io/mom-index/ 索引404无抓取;data/history.json 索引查询504/连接中断,未取得可用快照(此项为超时未证实,不作无存档断言)"
+        ],
+        "reason": "source_missing:该日期从未出现在任何已发布 commit 的 history/dashboard 中,也无对应 Daily Report issue,判断为当日本地 pipeline 未运行或未推送,读数未曾公开存档;禁止推测补值,四板块字段保留 null。唯一可能恢复途径是作者 marc-ko 本地 scrape 缓存/未推送的本地 history.json。"
+      },
+      {
+        "date": "2026-10-09",
+        "sectors": {
+          "nasdaq": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "gold": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "cpo": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "semiconductor": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          }
+        },
+        "source_url": null,
+        "snapshot_time": null,
+        "reading_origin": null,
+        "neighbor_dates_in_current_history": {
+          "prev": "2026-10-07",
+          "next": "2026-10-22"
+        },
+        "checked_sources": [
+          "GitHub marc-ko/mom-index 全部分支(master+gh-pages)125 个 commit 的 data/history.json、data/dashboard_data.json、frontend/data/history.json、frontend/data/dashboard_data.json 每个历史版本(history.records / dashboard.latest / dashboard.sector_history):无该日期记录",
+          "GitHub Issues 每日报告共83期(#1-#83,2026-07-16至2026-12-08):无该日期的 Daily Report issue",
+          "GitHub forks:0(No one has forked this repository yet);releases:无;tags:无",
+          "Wayback Machine CDX:marc-ko.github.io/mom-index/、marc-ko.github.io/mom-index/*、marc-ko.github.io/mom-index/data/history.json、marc-ko.github.io/mom-index/data/dashboard_data.json、raw.githubusercontent.com/marc-ko/mom-index/master/data/history.json、raw.githubusercontent.com/marc-ko/mom-index/master/data/dashboard_data.json 均返回 [] 无存档快照",
+          "Common Crawl(CC-MAIN-2026-51/47/43):marc-ko.github.io/mom-index/ 索引404无抓取;data/history.json 索引查询504/连接中断,未取得可用快照(此项为超时未证实,不作无存档断言)"
+        ],
+        "reason": "source_missing:该日期从未出现在任何已发布 commit 的 history/dashboard 中,也无对应 Daily Report issue,判断为当日本地 pipeline 未运行或未推送,读数未曾公开存档;禁止推测补值,四板块字段保留 null。唯一可能恢复途径是作者 marc-ko 本地 scrape 缓存/未推送的本地 history.json。"
+      },
+      {
+        "date": "2026-10-11",
+        "sectors": {
+          "nasdaq": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "gold": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "cpo": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "semiconductor": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          }
+        },
+        "source_url": null,
+        "snapshot_time": null,
+        "reading_origin": null,
+        "neighbor_dates_in_current_history": {
+          "prev": "2026-10-07",
+          "next": "2026-10-22"
+        },
+        "checked_sources": [
+          "GitHub marc-ko/mom-index 全部分支(master+gh-pages)125 个 commit 的 data/history.json、data/dashboard_data.json、frontend/data/history.json、frontend/data/dashboard_data.json 每个历史版本(history.records / dashboard.latest / dashboard.sector_history):无该日期记录",
+          "GitHub Issues 每日报告共83期(#1-#83,2026-07-16至2026-12-08):无该日期的 Daily Report issue",
+          "GitHub forks:0(No one has forked this repository yet);releases:无;tags:无",
+          "Wayback Machine CDX:marc-ko.github.io/mom-index/、marc-ko.github.io/mom-index/*、marc-ko.github.io/mom-index/data/history.json、marc-ko.github.io/mom-index/data/dashboard_data.json、raw.githubusercontent.com/marc-ko/mom-index/master/data/history.json、raw.githubusercontent.com/marc-ko/mom-index/master/data/dashboard_data.json 均返回 [] 无存档快照",
+          "Common Crawl(CC-MAIN-2026-51/47/43):marc-ko.github.io/mom-index/ 索引404无抓取;data/history.json 索引查询504/连接中断,未取得可用快照(此项为超时未证实,不作无存档断言)"
+        ],
+        "reason": "source_missing:该日期从未出现在任何已发布 commit 的 history/dashboard 中,也无对应 Daily Report issue,判断为当日本地 pipeline 未运行或未推送,读数未曾公开存档;禁止推测补值,四板块字段保留 null。唯一可能恢复途径是作者 marc-ko 本地 scrape 缓存/未推送的本地 history.json。"
+      },
+      {
+        "date": "2026-10-12",
+        "sectors": {
+          "nasdaq": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "gold": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "cpo": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "semiconductor": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          }
+        },
+        "source_url": null,
+        "snapshot_time": null,
+        "reading_origin": null,
+        "neighbor_dates_in_current_history": {
+          "prev": "2026-10-07",
+          "next": "2026-10-22"
+        },
+        "checked_sources": [
+          "GitHub marc-ko/mom-index 全部分支(master+gh-pages)125 个 commit 的 data/history.json、data/dashboard_data.json、frontend/data/history.json、frontend/data/dashboard_data.json 每个历史版本(history.records / dashboard.latest / dashboard.sector_history):无该日期记录",
+          "GitHub Issues 每日报告共83期(#1-#83,2026-07-16至2026-12-08):无该日期的 Daily Report issue",
+          "GitHub forks:0(No one has forked this repository yet);releases:无;tags:无",
+          "Wayback Machine CDX:marc-ko.github.io/mom-index/、marc-ko.github.io/mom-index/*、marc-ko.github.io/mom-index/data/history.json、marc-ko.github.io/mom-index/data/dashboard_data.json、raw.githubusercontent.com/marc-ko/mom-index/master/data/history.json、raw.githubusercontent.com/marc-ko/mom-index/master/data/dashboard_data.json 均返回 [] 无存档快照",
+          "Common Crawl(CC-MAIN-2026-51/47/43):marc-ko.github.io/mom-index/ 索引404无抓取;data/history.json 索引查询504/连接中断,未取得可用快照(此项为超时未证实,不作无存档断言)"
+        ],
+        "reason": "source_missing:该日期从未出现在任何已发布 commit 的 history/dashboard 中,也无对应 Daily Report issue,判断为当日本地 pipeline 未运行或未推送,读数未曾公开存档;禁止推测补值,四板块字段保留 null。唯一可能恢复途径是作者 marc-ko 本地 scrape 缓存/未推送的本地 history.json。"
+      },
+      {
+        "date": "2026-10-13",
+        "sectors": {
+          "nasdaq": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "gold": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "cpo": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "semiconductor": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          }
+        },
+        "source_url": null,
+        "snapshot_time": null,
+        "reading_origin": null,
+        "neighbor_dates_in_current_history": {
+          "prev": "2026-10-07",
+          "next": "2026-10-22"
+        },
+        "checked_sources": [
+          "GitHub marc-ko/mom-index 全部分支(master+gh-pages)125 个 commit 的 data/history.json、data/dashboard_data.json、frontend/data/history.json、frontend/data/dashboard_data.json 每个历史版本(history.records / dashboard.latest / dashboard.sector_history):无该日期记录",
+          "GitHub Issues 每日报告共83期(#1-#83,2026-07-16至2026-12-08):无该日期的 Daily Report issue",
+          "GitHub forks:0(No one has forked this repository yet);releases:无;tags:无",
+          "Wayback Machine CDX:marc-ko.github.io/mom-index/、marc-ko.github.io/mom-index/*、marc-ko.github.io/mom-index/data/history.json、marc-ko.github.io/mom-index/data/dashboard_data.json、raw.githubusercontent.com/marc-ko/mom-index/master/data/history.json、raw.githubusercontent.com/marc-ko/mom-index/master/data/dashboard_data.json 均返回 [] 无存档快照",
+          "Common Crawl(CC-MAIN-2026-51/47/43):marc-ko.github.io/mom-index/ 索引404无抓取;data/history.json 索引查询504/连接中断,未取得可用快照(此项为超时未证实,不作无存档断言)"
+        ],
+        "reason": "source_missing:该日期从未出现在任何已发布 commit 的 history/dashboard 中,也无对应 Daily Report issue,判断为当日本地 pipeline 未运行或未推送,读数未曾公开存档;禁止推测补值,四板块字段保留 null。唯一可能恢复途径是作者 marc-ko 本地 scrape 缓存/未推送的本地 history.json。"
+      },
+      {
+        "date": "2026-10-15",
+        "sectors": {
+          "nasdaq": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "gold": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "cpo": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "semiconductor": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          }
+        },
+        "source_url": null,
+        "snapshot_time": null,
+        "reading_origin": null,
+        "neighbor_dates_in_current_history": {
+          "prev": "2026-10-07",
+          "next": "2026-10-22"
+        },
+        "checked_sources": [
+          "GitHub marc-ko/mom-index 全部分支(master+gh-pages)125 个 commit 的 data/history.json、data/dashboard_data.json、frontend/data/history.json、frontend/data/dashboard_data.json 每个历史版本(history.records / dashboard.latest / dashboard.sector_history):无该日期记录",
+          "GitHub Issues 每日报告共83期(#1-#83,2026-07-16至2026-12-08):无该日期的 Daily Report issue",
+          "GitHub forks:0(No one has forked this repository yet);releases:无;tags:无",
+          "Wayback Machine CDX:marc-ko.github.io/mom-index/、marc-ko.github.io/mom-index/*、marc-ko.github.io/mom-index/data/history.json、marc-ko.github.io/mom-index/data/dashboard_data.json、raw.githubusercontent.com/marc-ko/mom-index/master/data/history.json、raw.githubusercontent.com/marc-ko/mom-index/master/data/dashboard_data.json 均返回 [] 无存档快照",
+          "Common Crawl(CC-MAIN-2026-51/47/43):marc-ko.github.io/mom-index/ 索引404无抓取;data/history.json 索引查询504/连接中断,未取得可用快照(此项为超时未证实,不作无存档断言)"
+        ],
+        "reason": "source_missing:该日期从未出现在任何已发布 commit 的 history/dashboard 中,也无对应 Daily Report issue,判断为当日本地 pipeline 未运行或未推送,读数未曾公开存档;禁止推测补值,四板块字段保留 null。唯一可能恢复途径是作者 marc-ko 本地 scrape 缓存/未推送的本地 history.json。"
+      },
+      {
+        "date": "2026-10-16",
+        "sectors": {
+          "nasdaq": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "gold": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "cpo": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "semiconductor": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          }
+        },
+        "source_url": null,
+        "snapshot_time": null,
+        "reading_origin": null,
+        "neighbor_dates_in_current_history": {
+          "prev": "2026-10-07",
+          "next": "2026-10-22"
+        },
+        "checked_sources": [
+          "GitHub marc-ko/mom-index 全部分支(master+gh-pages)125 个 commit 的 data/history.json、data/dashboard_data.json、frontend/data/history.json、frontend/data/dashboard_data.json 每个历史版本(history.records / dashboard.latest / dashboard.sector_history):无该日期记录",
+          "GitHub Issues 每日报告共83期(#1-#83,2026-07-16至2026-12-08):无该日期的 Daily Report issue",
+          "GitHub forks:0(No one has forked this repository yet);releases:无;tags:无",
+          "Wayback Machine CDX:marc-ko.github.io/mom-index/、marc-ko.github.io/mom-index/*、marc-ko.github.io/mom-index/data/history.json、marc-ko.github.io/mom-index/data/dashboard_data.json、raw.githubusercontent.com/marc-ko/mom-index/master/data/history.json、raw.githubusercontent.com/marc-ko/mom-index/master/data/dashboard_data.json 均返回 [] 无存档快照",
+          "Common Crawl(CC-MAIN-2026-51/47/43):marc-ko.github.io/mom-index/ 索引404无抓取;data/history.json 索引查询504/连接中断,未取得可用快照(此项为超时未证实,不作无存档断言)"
+        ],
+        "reason": "source_missing:该日期从未出现在任何已发布 commit 的 history/dashboard 中,也无对应 Daily Report issue,判断为当日本地 pipeline 未运行或未推送,读数未曾公开存档;禁止推测补值,四板块字段保留 null。唯一可能恢复途径是作者 marc-ko 本地 scrape 缓存/未推送的本地 history.json。"
+      },
+      {
+        "date": "2026-10-26",
+        "sectors": {
+          "nasdaq": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "gold": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "cpo": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          },
+          "semiconductor": {
+            "index": null,
+            "mom_buy_index": null,
+            "mom_sell_index": null,
+            "valid_posts": null
+          }
+        },
+        "source_url": null,
+        "snapshot_time": null,
+        "reading_origin": null,
+        "neighbor_dates_in_current_history": {
+          "prev": "2026-10-24",
+          "next": "2026-10-28"
+        },
+        "checked_sources": [
+          "GitHub marc-ko/mom-index 全部分支(master+gh-pages)125 个 commit 的 data/history.json、data/dashboard_data.json、frontend/data/history.json、frontend/data/dashboard_data.json 每个历史版本(history.records / dashboard.latest / dashboard.sector_history):无该日期记录",
+          "GitHub Issues 每日报告共83期(#1-#83,2026-07-16至2026-12-08):无该日期的 Daily Report issue",
+          "GitHub forks:0(No one has forked this repository yet);releases:无;tags:无",
+          "Wayback Machine CDX:marc-ko.github.io/mom-index/、marc-ko.github.io/mom-index/*、marc-ko.github.io/mom-index/data/history.json、marc-ko.github.io/mom-index/data/dashboard_data.json、raw.githubusercontent.com/marc-ko/mom-index/master/data/history.json、raw.githubusercontent.com/marc-ko/mom-index/master/data/dashboard_data.json 均返回 [] 无存档快照",
+          "Common Crawl(CC-MAIN-2026-51/47/43):marc-ko.github.io/mom-index/ 索引404无抓取;data/history.json 索引查询504/连接中断,未取得可用快照(此项为超时未证实,不作无存档断言)"
+        ],
+        "reason": "source_missing:该日期从未出现在任何已发布 commit 的 history/dashboard 中,也无对应 Daily Report issue,判断为当日本地 pipeline 未运行或未推送,读数未曾公开存档;禁止推测补值,四板块字段保留 null。唯一可能恢复途径是作者 marc-ko 本地 scrape 缓存/未推送的本地 history.json。"
+      }
+    ],
+    "sources_checked": [
+      "https://github.com/marc-ko/mom-index (git clone, all refs, 125 commits, 4 JSON paths x every version)",
+      "https://github.com/marc-ko/mom-index/issues (83 daily reports)",
+      "https://github.com/marc-ko/mom-index/forks (0 forks)",
+      "https://github.com/marc-ko/mom-index/releases (none)",
+      "https://github.com/marc-ko/mom-index/tags (none)",
+      "https://web.archive.org/cdx/search/cdx?url=marc-ko.github.io/mom-index/* ([] )",
+      "Common Crawl CC-MAIN-2026-51/47/43 index (page 404; data json 504/timeout, inconclusive)"
+    ]
+  }
+}
