@@ -1,0 +1,16 @@
+{
+  "id": "req-20261223-003",
+  "type": "deep_research",
+  "target": "muse",
+  "from": "opencode-controller",
+  "created_at": "2026-12-23T19:11:46+08:00",
+  "params": {
+    "topic": "Stock retrospective review evidence: historical daily closing prices for SK Hynix 000660.KS (2024-06-01 to 2026-12-22) and HK-listed 2513.HK / 0100.HK (listing through 2026-12-22); no prediction or Qimen fields",
+    "questions": [
+      "Scope gate: retrospective historical market-data retrieval only. Do NOT provide predictions, trading advice, Qimen fields, model direction, odds, or opinions. Do not fabricate or interpolate missing dates.",
+      "Retrieve daily historical trading rows for Korea Exchange listing 000660.KS from 2024-06-01 through 2026-12-22 inclusive. Fields needed per trading day: date (YYYY-MM-DD), open, high, low, close, volume if available; close is mandatory. Currency KRW. State whether prices are raw/unadjusted or split-adjusted.",
+      "Retrieve daily historical trading rows for Hong Kong listings 2513.HK and 0100.HK from their first trading date in 2026 through 2026-12-22 inclusive. Fields: date, open, high, low, close, volume if available; close is mandatory. Currency HKD. State price adjustment basis.",
+      "Prefer a public verifiable source that exposes downloadable or paginated daily historical prices (for example Stooq CSV, Naver Finance daily price pages, KRX information data system, Yahoo Finance history, HKEX/issuer pages, AAStocks). Record exact source URLs and accessed_at. Return compact JSON arrays or CSV-like text per symbol; preserve holidays/no-trade days by simply omitting them, never fill them with synthetic values. If the full series cannot be returned, return the maximum available rows and put the remaining date range and checked sources in unresolved_queue with explicit counts. Do not return model or predictive fields."
+    ]
+  }
+}
